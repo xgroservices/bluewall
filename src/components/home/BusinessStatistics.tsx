@@ -1,4 +1,6 @@
 "use client";
+import { translate } from "@/data/ayLocale";
+
 
 import { useEffect, useRef, useState } from "react";
 
@@ -14,13 +16,12 @@ const statistics = [
     description: "Connecting technical capabilities and industrial expertise."
   },
   {
-    value: 10,
-    title: "Global Trade Hubs",
-    description: "Representative international maritime and commercial hubs."
+    value: 17, title: "International Target Markets", description: "Named expansion markets beyond Egypt; not physical office locations."
   }
 ];
 
-export default function BusinessStatistics() {
+export default function BusinessStatistics({ar=false}:{ar?:boolean} = {}) {
+ const t=(value:string)=>translate(ar,value);
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
 
@@ -78,7 +79,7 @@ export default function BusinessStatistics() {
     <section
       className="aydinix-statistics"
       ref={sectionRef}
-      aria-label="Business highlights"
+      aria-label={t("Business highlights")}
     >
       <div className="ce-container aydinix-statistics-grid">
 
@@ -94,8 +95,8 @@ export default function BusinessStatistics() {
               <span className="sr-only">{item.value}</span>
             </div>
 
-            <h3>{item.title}</h3>
-            <p>{item.description}</p>
+            <h3>{t(item.title)}</h3>
+            <p>{t(item.description)}</p>
           </article>
         ))}
 

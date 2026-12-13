@@ -1,0 +1,25 @@
+export const offices = [
+  {name:'Registered Office',city:'Cairo',address:'11 Emarat El Shabab, El Mohandessin III, Nasr City, Cairo, Egypt',arCity:'القاهرة',arName:'المقر المسجل'},
+  {name:'Branch 1',city:'Suez',address:'Nasser Street, Suez, Egypt',arCity:'السويس',arName:'الفرع الأول'},
+  {name:'Branch 2',city:'Alexandria',address:'Smouha, Alexandria, Egypt',arCity:'الإسكندرية',arName:'الفرع الثاني'},
+] as const;
+export const markets = [
+  {name:'Egypt',ar:'مصر',region:'Primary market',lon:30.8,lat:26.8},
+  {name:'Saudi Arabia',ar:'السعودية',region:'GCC',lon:45,lat:24},
+  {name:'United Arab Emirates',ar:'الإمارات العربية المتحدة',region:'GCC',lon:54,lat:24},
+  {name:'Qatar',ar:'قطر',region:'GCC',lon:51.2,lat:25.3},
+  {name:'Kuwait',ar:'الكويت',region:'GCC',lon:47.5,lat:29.3},
+  {name:'Oman',ar:'عُمان',region:'GCC',lon:57,lat:21.5},
+  {name:'Bahrain',ar:'البحرين',region:'GCC',lon:50.5,lat:26},
+  {name:'Libya',ar:'ليبيا',region:'North Africa',lon:17,lat:27},
+  {name:'Sudan',ar:'السودان',region:'North Africa',lon:30,lat:16},
+  {name:'Morocco',ar:'المغرب',region:'North Africa',lon:-7,lat:31.8},
+  {name:'Algeria',ar:'الجزائر',region:'North Africa',lon:2.6,lat:28},
+  {name:'Tunisia',ar:'تونس',region:'North Africa',lon:9,lat:34},
+  {name:'Jordan',ar:'الأردن',region:'Middle East',lon:36,lat:31},
+  {name:'Iraq',ar:'العراق',region:'Middle East',lon:44,lat:33},
+  {name:'France',ar:'فرنسا',region:'Europe',lon:2.2,lat:46.6},
+  {name:'Belgium',ar:'بلجيكا',region:'Europe',lon:4.5,lat:50.5},
+  {name:'China',ar:'الصين',region:'Asia',lon:104,lat:35},
+  {name:'Turkey',ar:'تركيا',region:'Asia / Eurasia',lon:35,lat:39},
+] as const;

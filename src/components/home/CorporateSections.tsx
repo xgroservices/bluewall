@@ -1,4 +1,6 @@
 "use client";
+import { translate } from "@/data/ayLocale";
+
 
 import BusinessStatistics from "@/components/home/BusinessStatistics";
 
@@ -57,7 +59,8 @@ const sectors = [
   { name: "International Trade", color: "#365cc7" }
 ];
 
-export default function CorporateSections() {
+export default function CorporateSections({ar=false}:{ar?:boolean} = {}) {
+ const t=(value:string)=>translate(ar,value);
   const [active, setActive] = useState<number | null>(null);
   const [activeSector, setActiveSector] = useState<number | null>(null);
 
@@ -66,27 +69,16 @@ export default function CorporateSections() {
 
       <section id="about" className="ce-intro">
         <div className="ce-container">
-          <h2 className="ce-intro-title">
-            Integrated solutions
-            <br/>
-            <span>for a connected global industry.</span>
+          <h2 className="ce-intro-title">{t("Integrated solutions")}<br/>
+            <span>{t("for a connected global industry.")}</span>
           </h2>
 
           <div className="ce-intro-grid">
             <div aria-hidden="true"/>
             <div className="ce-intro-copy">
-              <p>
-                We bring together marine, industrial and engineering
-                capabilities to address complex business requirements
-                across international markets.
-              </p>
-              <p>
-                From technical services and quality control to global
-                procurement and distribution, AYDINIX connects expertise,
-                resources and opportunities through an integrated approach.
-              </p>
-              <a className="ce-link" href="#services">
-                Discover our capabilities <ArrowUpRight size={17}/>
+              <p>{t("We bring together marine, industrial and engineering capabilities to address complex business requirements across international markets.")}</p>
+              <p>{t("From technical services and quality control to global procurement and distribution, AYDINIX connects expertise, resources and opportunities through an integrated approach.")}</p>
+              <a className="ce-link" href="#services">{t("Discover our capabilities")}<ArrowUpRight size={17}/>
               </a>
             </div>
           </div>
@@ -97,12 +89,8 @@ export default function CorporateSections() {
         <div className="ce-container ce-two-col">
 
           <div className="ce-description">
-            <span className="ce-label">What we do</span>
-            <p>
-              We combine technical capabilities, industrial solutions
-              and global sourcing to support businesses across
-              marine, manufacturing and engineering sectors.
-            </p>
+            <span className="ce-label">{t("What we do")}</span>
+            <p>{t("We combine technical capabilities, industrial solutions and global sourcing to support businesses across marine, manufacturing and engineering sectors.")}</p>
           </div>
 
           <div className="ce-services-list">
@@ -116,7 +104,7 @@ export default function CorporateSections() {
                   aria-controls={`ce-detail-${index}`}
                   onClick={() => setActive(active === index ? null : index)}
                 >
-                  <span>{service.name}</span>
+                  <span>{t(service.name)}</span>
                   {active === index
                     ? <Minus size={19} strokeWidth={1.4}/>
                     : <Plus size={19} strokeWidth={1.4}/>}
@@ -128,7 +116,7 @@ export default function CorporateSections() {
                   aria-hidden={active !== index}
                 >
                   <div>
-                    <p>{service.description}</p>
+                    <p>{t(service.description)}</p>
                   </div>
                 </div>
               </div>
@@ -138,7 +126,7 @@ export default function CorporateSections() {
         </div>
       </section>
 
-      <BusinessStatistics />
+      <BusinessStatistics ar={ar} />
 
       <section
   id="industries"
@@ -148,10 +136,10 @@ export default function CorporateSections() {
   <div className="ce-sector-ambient" aria-hidden="true">
     {sectors.map((sector, index) => (
       <div
-        key={sector.name}
+        key={t(sector.name)}
         className={`ce-sector-glow ${activeSector === index ? "visible" : ""}`}
         style={{
-          background: `radial-gradient(ellipse at bottom left, ${sector.color} 0%, ${sector.color}55 27%, transparent 72%)`
+          background: `radial-gradient(ellipse at bottom ${ar?"right":"left"}, ${sector.color} 0%, ${sector.color}55 27%, transparent 72%)`
         }}
       />
     ))}
@@ -160,22 +148,16 @@ export default function CorporateSections() {
   <div className="ce-container ce-two-col">
 
     <div className="ce-description">
-      <span className="ce-label">
-        Sectors we support
-      </span>
+      <span className="ce-label">{t("Sectors we support")}</span>
 
-      <p>
-        Our integrated capabilities bring together technical
-        expertise, industrial resources and global sourcing
-        across diverse commercial sectors.
-      </p>
+      <p>{t("Our integrated capabilities bring together technical expertise, industrial resources and global sourcing across diverse commercial sectors.")}</p>
     </div>
 
     <div className="ce-sector-list">
       {sectors.map((sector, index) => (
         <button
           type="button"
-          key={sector.name}
+          key={t(sector.name)}
           className={`ce-sector ce-interactive-sector ${activeSector === index ? "selected" : ""}`}
           style={{
             color: activeSector === index ? sector.color : undefined
@@ -186,7 +168,7 @@ export default function CorporateSections() {
           onClick={() => setActiveSector(index)}
           aria-pressed={activeSector === index}
         >
-          {sector.name}
+          {t(sector.name)}
         </button>
       ))}
     </div>

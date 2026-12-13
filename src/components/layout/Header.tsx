@@ -1,4 +1,7 @@
 "use client";
+import { translate, localHref } from "@/data/ayLocale";
+
+import { usePathname } from "next/navigation";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -67,7 +70,10 @@ const navigation = [
   }
 ];
 
-export default function Header() {
+export default function Header({ar=false}:{ar?:boolean} = {}) {
+ const t=(value:string)=>translate(ar,value);
+  const pathname=usePathname() || "/";
+  const languageTarget=ar ? (pathname.slice(3)||"/") : localHref(true,pathname);
   const [active, setActive] = useState<number | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileActive, setMobileActive] = useState<number | null>(null);
@@ -146,18 +152,18 @@ export default function Header() {
       href: aySearchPaths[index]
     }))
     .filter(item =>
-      item.name.toLowerCase().includes(query.trim().toLowerCase())
+      (item.name+" "+t(item.name)).toLowerCase().includes(query.trim().toLowerCase())
     );
 
   return (
-    <header className="ay-premium-header" ref={headerRef}>
+    <header className="ay-premium-header" ref={headerRef} lang={ar?"ar":"en"} dir={ar?"rtl":"ltr"}>
 
       <div className="ay-header-inner">
 
         <Link
-          href="/"
+          href={localHref(ar,"/")}
           className="ay-header-brand"
-          aria-label="AYDINIX Home"
+          aria-label={t("AYDINIX Home")}
           onClick={closeAll}
         >
           <svg viewBox="0 0 100 90" aria-hidden="true">
@@ -179,11 +185,11 @@ export default function Header() {
 
         <nav
           className="ay-desktop-navigation"
-          aria-label="Main navigation"
+          aria-label={t("Main navigation")}
         >
           {navigation.map((item, index) => (
             <div
-              key={item.name}
+              key={t(item.name)}
               className={`ay-nav-item ${active === index ? "is-active" : ""}`}
               onMouseEnter={() => openDropdown(index)}
               onMouseLeave={scheduleClose}
@@ -205,15 +211,15 @@ export default function Header() {
                     setActive(active === index ? null : index);
                   }}
                 >
-                  {item.name}
+                  {t(item.name)}
                 </button>
               ) : (
                 <Link
                   className="ay-nav-trigger"
-                  href={item.href}
+                  href={localHref(ar,item.href)}
                   onClick={closeAll}
                 >
-                  {item.name}
+                  {t(item.name)}
                 </Link>
               )}
 
@@ -229,11 +235,11 @@ export default function Header() {
 
                     {item.items.map((sub) => (
                       <Link
-                        href={sub.href}
-                        key={sub.name}
+                        href={localHref(ar,sub.href)}
+                        key={t(sub.name)}
                         onClick={closeAll}
                       >
-                        {sub.name}
+                        {t(sub.name)}
                       </Link>
                     ))}
 
@@ -245,14 +251,14 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="ay-header-actions">
+        <div className="ay-header-actions"><Link className="ay-language-switch" href={languageTarget} lang={ar?"en":"ar"} onClick={closeAll}>{ar?"EN":"العربية"}</Link>
 
 
 
           <button
             type="button"
             className="ay-header-search"
-            aria-label={searchOpen ? "Close search" : "Search services"}
+            aria-label={t(searchOpen ? "Close search" : "Search services")}
             aria-expanded={searchOpen}
             onClick={() => {
               setSearchOpen(!searchOpen);
@@ -265,17 +271,15 @@ export default function Header() {
               : <Search size={24} strokeWidth={1.7}/>}
           </button>
 <Link
-            href="/contact"
+            href={localHref(ar,"/contact")}
             className="ay-contact-button"
             onClick={closeAll}
-          >
-            Contact
-          </Link>
+          >{t("Contact")}</Link>
 
           <button
             type="button"
             className="ay-mobile-toggle"
-            aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
+            aria-label={t(mobileOpen ? "Close navigation" : "Open navigation")}
             aria-expanded={mobileOpen}
             onClick={() => {
               setMobileOpen(!mobileOpen);
@@ -295,14 +299,12 @@ export default function Header() {
         <div className="ay-search-panel">
           <div className="ay-search-inner">
 
-            <label htmlFor="ay-search">
-              Search our capabilities
-            </label>
+            <label htmlFor="ay-search">{t("Search our capabilities")}</label>
 
             <input
               id="ay-search"
               type="search"
-              placeholder="Search marine, engineering, procurement..."
+              placeholder={t("Search marine, engineering, procurement...")}
               value={query}
               onChange={event => setQuery(event.target.value)}
               autoFocus
@@ -311,16 +313,16 @@ export default function Header() {
             <div className="ay-search-results">
               {searchResults.map(item => (
                 <Link
-                  key={item.name}
-                  href={item.href}
+                  key={t(item.name)}
+                  href={localHref(ar,item.href)}
                   onClick={closeAll}
                 >
-                  {item.name}
+                  {t(item.name)}
                 </Link>
               ))}
 
               {searchResults.length === 0 && (
-                <p>No matching services found.</p>
+                <p>{t("No matching services found.")}</p>
               )}
             </div>
 
@@ -331,10 +333,10 @@ export default function Header() {
       {mobileOpen && (
         <nav
           className="ay-mobile-navigation"
-          aria-label="Mobile navigation"
+          aria-label={t("Mobile navigation")}
         >
           {navigation.map((item, index) => (
-            <div className="ay-mobile-item" key={item.name}>
+            <div className="ay-mobile-item" key={t(item.name)}>
 
               {item.items.length > 0 ? (
                 <button
@@ -346,14 +348,14 @@ export default function Header() {
                     )
                   }
                 >
-                  {item.name}
+                  {t(item.name)}
                   {mobileActive === index
                     ? <Minus size={19} strokeWidth={1.4}/>
                     : <Plus size={19} strokeWidth={1.4}/>}
                 </button>
               ) : (
-                <Link href={item.href} onClick={closeAll}>
-                  {item.name}
+                <Link href={localHref(ar,item.href)} onClick={closeAll}>
+                  {t(item.name)}
                 </Link>
               )}
 
@@ -361,11 +363,11 @@ export default function Header() {
                 <div className="ay-mobile-submenu">
                   {item.items.map(sub => (
                     <Link
-                      key={sub.name}
-                      href={sub.href}
+                      key={t(sub.name)}
+                      href={localHref(ar,sub.href)}
                       onClick={closeAll}
                     >
-                      {sub.name}
+                      {t(sub.name)}
                     </Link>
                   ))}
                 </div>
@@ -375,12 +377,10 @@ export default function Header() {
           ))}
 
           <Link
-            href="/contact"
+            href={localHref(ar,"/contact")}
             className="ay-mobile-contact"
             onClick={closeAll}
-          >
-            Contact AYDINIX
-          </Link>
+          >{t("Contact AYDINIX")}</Link>
         </nav>
       )}
 

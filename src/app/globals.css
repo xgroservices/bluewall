@@ -1980,3 +1980,29 @@ p { margin: 0 0 24px; }
 .ay-premium-header .ay-header-actions .ay-header-search{order:1!important}.ay-premium-header .ay-header-actions .ay-contact-button{order:2!important}.ay-premium-header .ay-header-actions .ay-mobile-toggle{order:3!important}
 /* AYDINIX CLEAN VIDEO HERO */
 .hero .hero-content,.hero .hero-brand-reveal,.hero .aydinix-cinematic-word,.hero .hero-index{display:none!important}
+/* Shared bilingual design: direction-specific adjustments only. */
+.ay-language-switch{color:#008092;white-space:nowrap;order:2;font-size:14px;padding:6px 4px;}
+[dir="rtl"] .ay-header-brand{direction:ltr;}
+[dir="rtl"] .ce-service-button,[dir="rtl"] .ce-interactive-sector,[dir="rtl"] .ay-mobile-navigation button{text-align:start;}
+[dir="rtl"] .ay-clock-viewport{direction:ltr;}
+[dir="rtl"] .ay-clock-item{direction:rtl;}
+[dir="rtl"] .ay-clock-item time{direction:ltr;}
+[dir="rtl"] .gn-map{direction:ltr;}
+[dir="rtl"] main h1,[dir="rtl"] main h2,[dir="rtl"] main h3{letter-spacing:normal;}
+[dir="rtl"] main,[dir="rtl"] .ay-premium-header,[dir="rtl"] .site-footer{font-family:Tahoma,Arial,sans-serif;}
+[dir="rtl"] .ce-sector-glow{left:auto;right:-12%;transform-origin:bottom right;}
+@media(max-width:850px){[dir="rtl"] .ce-sector-glow{left:auto;right:-45%;}}
+[dir="rtl"] .ay-dropdown{left:auto;right:-17px;}
+[dir="rtl"] .ay-mobile-submenu{padding:0 14px 15px 0;}
+[dir="rtl"] .ce-interactive-sector,[dir="rtl"] .ce-service-button{font-family:Tahoma,Arial,sans-serif;letter-spacing:normal;}
+[dir="rtl"] .ay-mobile-navigation a{text-align:start;}
+[dir="rtl"] .ay-mobile-navigation .ay-mobile-contact{text-align:center;}
+.ay-premium-header .ay-header-actions .ay-contact-button{order:3!important}.ay-premium-header .ay-header-actions .ay-mobile-toggle{order:4!important}
+@media(max-width:400px){.ay-language-switch{padding:4px 0;font-size:12px;}.ay-premium-header .ay-header-search,.ay-premium-header .ay-mobile-toggle{padding-inline:4px;}}
+[dir="rtl"] input[type="email"],[dir="rtl"] input[type="tel"]{direction:ltr;text-align:start;}
+
+/* AYDINIX Arabic typography parity: local system fonts, no external request */
+html[lang="ar"] body,html[lang="ar"] main,html[lang="ar"] .ay-premium-header,html[lang="ar"] .site-footer{font-family:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;}
+html[lang="ar"] main :where(h1,h2,h3,h4,p,a,button,label,input,select,textarea,span),html[lang="ar"] .ay-premium-header :where(a,button),html[lang="ar"] .site-footer :where(a,p,h2,h3){font-family:inherit;letter-spacing:normal;}
+html[lang="ar"] main :where(h1,h2,h3){line-height:1.35;}
+html[lang="ar"] .ay-header-brand{font-family:Arial,Helvetica,sans-serif;}

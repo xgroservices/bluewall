@@ -14,7 +14,7 @@ export const faqByPath: Record<string, [string,string][]> = {
     ],
     [
       "Are the global map locations company offices?",
-      "The map illustrates representative trade hubs, not verified company offices."
+      "Egypt is the primary market. Other markers indicate planned target markets, not office locations. Our offices are in Cairo, Suez and Alexandria."
     ]
   ],
   "/solutions/marine-maritime-solutions": [
@@ -216,7 +216,7 @@ export const faqByPath: Record<string, [string,string][]> = {
   "/global-trade-hubs": [
     [
       "Do the map markers represent AYDINIX offices?",
-      "No. The markers illustrate representative international trade hubs, not verified AYDINIX office locations."
+      "No. Markers identify the primary and target markets, not exact office addresses. The three reported offices are in Egypt."
     ],
     [
       "How can I discuss a requirement?",

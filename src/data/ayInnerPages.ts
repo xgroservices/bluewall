@@ -172,13 +172,9 @@ export const innerPages = [
     "title": "Global Trade Hubs",
     "category": "Global Trade",
     "image": "/images/insights/trade.jpg",
-    "intro": "An overview of representative international trade hubs; these do not indicate AYDINIX office locations.",
+    "intro": "Egypt is our primary market, with planned international expansion across selected markets. Target markets do not indicate physical offices.",
     "capabilities": [
-      "Houston and London",
-      "Rotterdam and Hamburg",
-      "Dubai and Riyadh",
-      "Mumbai and Singapore",
-      "Shanghai and Perth"
+      "GCC", "North Africa", "Middle East", "Europe", "Asia and Eurasia"
     ]
   },
   {
@@ -249,7 +245,7 @@ export const innerPages = [
     "title": "Contact AYDINIX",
     "category": "Company",
     "image": "/images/insights/marine.jpg",
-    "intro": "Discuss your technical, sourcing or commercial requirements. Official contact details are awaiting confirmation.",
+    "intro": "Discuss your technical, sourcing or commercial requirements with AYDINIX. Our registered office is in Cairo, with branches in Suez and Alexandria, Egypt.",
     "capabilities": [
       "Project scope",
       "Technical specifications",
